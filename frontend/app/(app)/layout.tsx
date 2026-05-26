@@ -17,7 +17,7 @@ export default async function AppLayout({
       <AppSidebar shopkeeper={shopkeeper} />
       <div className="md:ml-60 min-h-screen flex flex-col">
         <AppTopBar shopkeeper={shopkeeper} />
-        <main className="flex-1 pt-14 p-4 md:p-6 bg-base">{children}</main>
+        <main className="flex-1 p-4 pt-14 md:p-6 md:pt-14 bg-base">{children}</main>
       </div>
     </PageTitleProvider>
   );

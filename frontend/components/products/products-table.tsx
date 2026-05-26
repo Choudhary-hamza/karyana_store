@@ -1,6 +1,5 @@
 "use client"
 
-import { useRouter } from "next/navigation"
 import { Package, MoreHorizontal, Pencil, Trash2 } from "lucide-react"
 import { formatPKR } from "@/lib/format"
 import type { Product } from "@/lib/types/product"
@@ -15,34 +14,25 @@ import {
 } from "@/components/ui/dropdown-menu"
 import { ProductFormDialog } from "./product-form-dialog"
 import { DeleteProductDialog } from "./delete-product-dialog"
+import { NewProductButton } from "./new-product-button"
 
 interface ProductsTableProps {
   products: Product[]
 }
 
 export function ProductsTable({ products }: ProductsTableProps) {
-  const router = useRouter()
   const dialogs = useProductDialogs()
 
   const categories = [...new Set(products.map((p) => p.category).filter(Boolean))]
 
   if (products.length === 0) {
     return (
-      <div className="rounded-xl border border-default">
-        <EmptyState
-          icon={Package}
-          title="No products match your filters"
-          description="Try adjusting your search or filters."
-          action={
-            <button
-              onClick={() => router.push("?")}
-              className="text-sm text-brand hover:underline"
-            >
-              Clear filters
-            </button>
-          }
-        />
-      </div>
+      <EmptyState
+        icon={Package}
+        title="No products yet"
+        description="Add your first product to start managing your inventory."
+        action={<NewProductButton />}
+      />
     )
   }
 
